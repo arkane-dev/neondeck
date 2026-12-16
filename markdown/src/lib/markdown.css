@@ -1,0 +1,36 @@
+/* Rendered Markdown in the NEONDECK style. The site's long-form Prose styles, scoped to .nd-md. */
+.nd-md { line-height: 1.65; overflow-wrap: anywhere; }
+.nd-md.inline { display: inline; }
+.nd-md > :first-child { margin-top: 0; }
+.nd-md > :last-child { margin-bottom: 0; }
+.nd-md :is(h1, h2, h3, h4) { position: relative; margin: 1.6em 0 0.5em; line-height: 1.25; }
+.nd-md h1 { font-size: var(--nd-text-2xl); }
+.nd-md h2 { font-size: var(--nd-text-xl); }
+.nd-md h3 { font-size: var(--nd-text-lg); color: var(--nd-accent-2); }
+.nd-md h4 { font-size: var(--nd-text-md); }
+.nd-md .anchor { position: absolute; left: -1.2em; color: var(--nd-text-mute); text-decoration: none; opacity: 0; }
+.nd-md :is(h1, h2, h3, h4):hover .anchor { opacity: 1; }
+.nd-md p { margin: 0 0 1em; max-width: none; }
+.nd-md :is(ul, ol) { padding-left: 1.4em; margin: 0 0 1em; }
+.nd-md li { margin: 0.25em 0; }
+.nd-md li::marker { color: var(--nd-accent); }
+.nd-md blockquote { margin: 1em 0; padding: 0.5em 1em; border-left: 2px solid var(--nd-accent); color: var(--nd-text); }
+.nd-md blockquote > :last-child { margin-bottom: 0; }
+.nd-md :not(pre) > code {
+	font-family: var(--nd-font-mono); font-size: 0.9em; padding: 0.1em 0.35em;
+	background: var(--nd-surface-2); border: 1px solid var(--nd-line);
+}
+.nd-md pre { margin: 1em 0; padding: 0.75em 1em; overflow-x: auto; border: 1px solid var(--nd-line); border-left: 2px solid var(--nd-accent); font-size: var(--nd-text-sm); line-height: 1.6; tab-size: 2; }
+.nd-md pre:not(.shiki) { background: var(--nd-void, #03040c); }
+.nd-md pre code { font-family: var(--nd-font-mono); }
+.nd-md table { width: 100%; margin: 1em 0; border-collapse: collapse; font-size: var(--nd-text-sm); }
+.nd-md th {
+	padding: 0.4em 0.6em; border-bottom: 1px solid var(--nd-line-strong); color: var(--nd-text-mute);
+	font-family: var(--nd-font-ui); font-size: var(--nd-text-xs); letter-spacing: var(--nd-tracking-label); text-align: left; text-transform: uppercase;
+}
+.nd-md td { padding: 0.4em 0.6em; border-bottom: 1px solid var(--nd-line); }
+.nd-md img { max-width: 100%; border: 1px solid var(--nd-line); }
+.nd-md hr { border: 0; border-top: 1px solid var(--nd-line); margin: 2em 0; }
+.nd-md .math-display { margin: 1em 0; overflow-x: auto; overflow-y: hidden; }
+/* KaTeX draws in currentColor; keep it on the text colour, not a link or accent colour. */
+.nd-md .katex { font-size: 1.08em; }
