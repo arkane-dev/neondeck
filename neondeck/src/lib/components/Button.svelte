@@ -116,7 +116,9 @@
 	.danger { --edge: var(--nd-danger); --fill: var(--nd-danger); }
 
 	.nd-btn:hover { filter: drop-shadow(0 0 6px color-mix(in srgb, var(--edge) 70%, transparent)); }
-	.outline:hover { --fill: var(--nd-accent-tint); }
+	/* Opaque: the button's own background is the solid edge colour, so a see-through tint
+	   shows the edge through it and the label vanishes. */
+	.outline:hover { --fill: color-mix(in srgb, var(--nd-accent) 14%, var(--nd-bg)); }
 	.ghost:hover { --ink: var(--nd-text); --fill: var(--nd-surface-2); filter: none; }
 	.nd-btn:active { transform: translateY(1px); }
 	.nd-btn:focus-visible { outline: 2px solid var(--nd-focus); outline-offset: 3px; clip-path: none; }
