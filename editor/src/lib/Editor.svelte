@@ -31,6 +31,8 @@
 		onchange?: (value: string) => void;
 		/** The live view, for callers that need CodeMirror itself. */
 		view?: EditorView | null;
+		/** More CodeMirror extensions, such as a language server client. Can change while open. */
+		extensions?: Extension;
 	}
 
 	let {
@@ -43,7 +45,8 @@
 		label = 'Code editor',
 		onsave,
 		onchange,
-		view = $bindable(null)
+		view = $bindable(null),
+		extensions = []
 	}: Props = $props();
 
 	let host: HTMLDivElement;
@@ -52,6 +55,7 @@
 	const wrapping = new Compartment();
 	const tabs = new Compartment();
 	const aria = new Compartment();
+	const extra = new Compartment();
 	let loading = 0;
 
 	const current = $derived(language ? byId(language) : languageFor(filename));
@@ -74,6 +78,7 @@
 			wrapping.of(wrap ?? prose ? EditorView.lineWrapping : []),
 			tabs.of([EditorState.tabSize.of(tabSize), indentUnit.of(' '.repeat(tabSize))]),
 			aria.of(EditorView.contentAttributes.of({ 'aria-label': label })),
+			extra.of(extensions),
 			EditorView.updateListener.of((u) => {
 				if (!u.docChanged) return;
 				const text = u.state.doc.toString();
@@ -112,6 +117,14 @@
 	$effect(() => {
 		const id = current.id;
 		if (view) loadLanguage(id);
+	});
+	let shownExtensions: Extension = extensions;
+	$effect(() => {
+		const x = extensions;
+		if (view && x !== shownExtensions) {
+			shownExtensions = x;
+			view.dispatch({ effects: extra.reconfigure(x) });
+		}
 	});
 	$effect(() => {
 		const r = readonly, w = wrap ?? prose, n = tabSize, l = label;

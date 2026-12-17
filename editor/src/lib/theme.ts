@@ -55,7 +55,17 @@ export const neondeckTheme = EditorView.theme(
 		'.cm-textfield': { backgroundColor: BACKGROUND, border: '1px solid var(--nd-line, #2a2950)', color: SYNTAX.text },
 		'.cm-button': { backgroundImage: 'none', backgroundColor: 'transparent', border: '1px solid var(--nd-accent, #ff2bd6)', color: SYNTAX.text },
 		'.cm-tooltip': { backgroundColor: 'var(--nd-panel, #0c0f26)', border: '1px solid var(--nd-line, #2a2950)', color: SYNTAX.text },
-		'.cm-tooltip-autocomplete > ul > li[aria-selected]': { backgroundColor: 'rgb(255 43 214 / 0.3)', color: SYNTAX.text }
+		'.cm-tooltip-autocomplete > ul > li[aria-selected]': { backgroundColor: 'rgb(255 43 214 / 0.3)', color: SYNTAX.text },
+		// Panel close buttons (search, problems) are tiny by default: WCAG 2.2 wants 24px targets.
+		'.cm-panel button[name=close], .cm-panel.cm-panel-lint button[name=close], .cm-panel.cm-search button[name=close]': {
+			minWidth: '24px', minHeight: '24px', lineHeight: '24px', fontSize: '18px', padding: 0, top: '2px', right: '4px',
+			color: SYNTAX.text, cursor: 'pointer'
+		},
+		// Leave the close button room in the problems list.
+		'.cm-panel.cm-panel-lint ul': { marginRight: '32px' },
+		'.cm-panel.cm-panel-lint ul [aria-selected], .cm-panel.cm-panel-lint ul:focus [aria-selected]': {
+			backgroundColor: 'rgb(255 43 214 / 0.3)', color: SYNTAX.text
+		}
 	},
 	{ dark: true }
 );
