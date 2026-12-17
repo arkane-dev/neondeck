@@ -14,6 +14,11 @@ The npm package (`@cyberpunk-apps/neondeck`) is private and installs from that f
 - `DESIGN_LANGUAGE.md`: the NEONDECK design language. Read this first.
 - `neondeck/`: Svelte 5 library with the tokens, base CSS, effects and components. Its `src/routes/+page.svelte` is the living showcase.
 - `reference/`: screenshots of the showcase (desktop + mobile) to check new work against.
+- `markdown/` (`@cyberpunk-apps/markdown`): Markdown with maths and highlighted code, safe for untrusted text.
+- `editor/` (`@cyberpunk-apps/editor`): a CodeMirror 6 code editor in the NEONDECK look. Python, LaTeX, Markdown, data and web files; languages load on demand. Syntax colours share the Markdown theme and pass 4.5:1.
+- `llm/`: the shared Go model layer for the desktop apps (Claude, Bedrock, OpenAI-compatible, Ollama).
+
+Apps install `markdown` and `editor` from these folders (`file:` dependencies), so build each once: `npm install && npm run build`.
 
 ## Setup (standard: uv venv + nodeenv)
 ```bash

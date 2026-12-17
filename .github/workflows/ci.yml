@@ -36,6 +36,34 @@ jobs:
       - name: Contrast (WCAG 2.2 AA)
         run: npm run contrast
 
+  packages:
+    # The shared Markdown renderer and code editor: types, tests and the package build.
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        package: [markdown, editor]
+    defaults:
+      run:
+        working-directory: ${{ matrix.package }}
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: lts/*
+
+      - name: Install
+        run: npm ci --no-audit --no-fund
+
+      - name: Type check
+        run: npm run check
+
+      - name: Test
+        run: npm test
+
+      - name: Build
+        run: npm run build
+
   redeploy-site:
     needs: check
     if: github.event_name == 'push'
