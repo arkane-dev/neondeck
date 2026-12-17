@@ -95,11 +95,18 @@
 	});
 	onDestroy(() => view?.destroy());
 
-	// Outside changes to `value` (a file loaded, a revert) replace the text.
+	// Outside changes to `value` (a file reloaded, a revert) replace the text. The cursor and
+	// scroll stay where they were, as far as the new text allows.
 	$effect(() => {
 		const v = value;
 		if (view && v !== view.state.doc.toString()) {
-			view.dispatch({ changes: { from: 0, to: view.state.doc.length, insert: v } });
+			const sel = view.state.selection.main;
+			const top = view.scrollDOM.scrollTop;
+			view.dispatch({
+				changes: { from: 0, to: view.state.doc.length, insert: v },
+				selection: { anchor: Math.min(sel.anchor, v.length), head: Math.min(sel.head, v.length) }
+			});
+			view.scrollDOM.scrollTop = top;
 		}
 	});
 	$effect(() => {

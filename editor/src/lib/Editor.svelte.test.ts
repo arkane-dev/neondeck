@@ -36,6 +36,24 @@ describe('Editor', () => {
 		unmount(c);
 	});
 
+	it('an outside change keeps the cursor, clamped to the new text', () => {
+		const props = $state({ value: 'line one\nline two\n' });
+		const target = document.createElement('div');
+		document.body.appendChild(target);
+		const c = mount(Editor, { target, props });
+		flushSync();
+		const view = EditorView.findFromDOM(target.querySelector('.cm-editor') as HTMLElement)!;
+		view.dispatch({ selection: { anchor: 12 } });
+		props.value = 'line one\nline 2 changed\n';
+		flushSync();
+		expect(view.state.doc.toString()).toBe('line one\nline 2 changed\n');
+		expect(view.state.selection.main.anchor).toBe(12);
+		props.value = 'short';
+		flushSync();
+		expect(view.state.selection.main.anchor).toBe(5);
+		unmount(c);
+	});
+
 	it('read-only blocks typing', () => {
 		const { c, view } = setup({ value: 'fixed', readonly: true });
 		expect(view.state.readOnly).toBe(true);
