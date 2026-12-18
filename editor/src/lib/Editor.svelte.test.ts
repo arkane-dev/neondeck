@@ -59,4 +59,11 @@ describe('Editor', () => {
 		expect(view.state.readOnly).toBe(true);
 		unmount(c);
 	});
+
+	it('the text is in the tab order, for a sideways scroll by keyboard', () => {
+		const { c, view } = setup({ value: 'x'.repeat(500), readonly: true });
+		expect(view.contentDOM.getAttribute('tabindex')).toBe('0');
+		expect(view.contentDOM.getAttribute('aria-label')).toBeTruthy();
+		unmount(c);
+	});
 });

@@ -61,6 +61,11 @@
 	const current = $derived(language ? byId(language) : languageFor(filename));
 	const prose = $derived(current.id === 'markdown' || current.id === 'latex' || current.id === 'text');
 
+	// The text is focusable already, as contenteditable. tabindex says so outright, so checkers
+	// such as axe count the scrolling area as reachable by keyboard (scrollable-region-focusable).
+	// The tab order doesn't change.
+	const contentAttrs = (l: string) => EditorView.contentAttributes.of({ 'aria-label': l, tabindex: '0' });
+
 	function setup(): Extension[] {
 		return [
 			lineNumbers(), highlightActiveLineGutter(), highlightSpecialChars(), history(), foldGutter(), drawSelection(),
@@ -77,7 +82,7 @@
 			ro.of(EditorState.readOnly.of(readonly)),
 			wrapping.of(wrap ?? prose ? EditorView.lineWrapping : []),
 			tabs.of([EditorState.tabSize.of(tabSize), indentUnit.of(' '.repeat(tabSize))]),
-			aria.of(EditorView.contentAttributes.of({ 'aria-label': label })),
+			aria.of(contentAttrs(label)),
 			extra.of(extensions),
 			EditorView.updateListener.of((u) => {
 				if (!u.docChanged) return;
@@ -133,7 +138,7 @@
 				ro.reconfigure(EditorState.readOnly.of(r)),
 				wrapping.reconfigure(w ? EditorView.lineWrapping : []),
 				tabs.reconfigure([EditorState.tabSize.of(n), indentUnit.of(' '.repeat(n))]),
-				aria.reconfigure(EditorView.contentAttributes.of({ 'aria-label': l }))
+				aria.reconfigure(contentAttrs(l))
 			]
 		});
 	});
