@@ -38,6 +38,25 @@
 		else if (!open && el.open) el.close();
 	});
 
+	// A body taller than the dialog scrolls. Keyboard users need to reach it to scroll, so it
+	// joins the tab order then, and only then (WCAG 2.1.1, axe's scrollable-region-focusable).
+	let body: HTMLDivElement | undefined = $state();
+	let scrolls = $state(false);
+	$effect(() => {
+		if (!body || !open) return;
+		const b = body;
+		const check = () => (scrolls = b.scrollHeight > b.clientHeight + 1);
+		const ro = new ResizeObserver(check);
+		ro.observe(b);
+		const mo = new MutationObserver(check);
+		mo.observe(b, { childList: true, subtree: true, characterData: true });
+		check();
+		return () => {
+			ro.disconnect();
+			mo.disconnect();
+		};
+	});
+
 	function close() {
 		if (!open) return;
 		open = false;
@@ -68,7 +87,17 @@
 				{#if meta}<span class="meta">{meta}</span>{/if}
 				<button type="button" class="x" aria-label="Close" onclick={close}>✕</button>
 			</header>
-			<div class="body">{@render children?.()}</div>
+			<!-- A scrolling region is focusable on purpose, so the keyboard can scroll it. -->
+			<!-- svelte-ignore a11y_no_noninteractive_tabindex -->
+			<div
+				class="body"
+				bind:this={body}
+				tabindex={scrolls ? 0 : undefined}
+				role={scrolls ? 'region' : undefined}
+				aria-labelledby={scrolls ? `${id}-title` : undefined}
+			>
+				{@render children?.()}
+			</div>
 			{#if footer}<footer>{@render footer()}</footer>{/if}
 		</div>
 	</div>
@@ -174,6 +203,8 @@
 		padding: var(--nd-space-4) var(--nd-space-5) var(--nd-space-5);
 		overflow-y: auto;
 	}
+	/* Inside the frame, so the cut corners don't clip the ring. */
+	.body:focus-visible { outline-offset: -2px; }
 	footer {
 		display: flex;
 		flex-wrap: wrap;
