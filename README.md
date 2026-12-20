@@ -17,6 +17,7 @@ The npm package (`@cyberpunk-apps/neondeck`) is private and installs from that f
 - `markdown/` (`@cyberpunk-apps/markdown`): Markdown with maths and highlighted code, safe for untrusted text.
 - `editor/` (`@cyberpunk-apps/editor`): a CodeMirror 6 code editor in the NEONDECK look. Python, LaTeX, Markdown, data and web files; languages load on demand. Syntax colours share the Markdown theme and pass 4.5:1.
 - `llm/`: the shared Go model layer for the desktop apps (Claude, Bedrock, OpenAI-compatible, Ollama).
+- `python/` (`cyberpunk-shared`): Python for the apps' local services. Topic groups from noun phrases, and Jupyter kernel runs. Used by the Zettelkasten and Construct Lab. See its README.
 
 Apps install `markdown` and `editor` from these folders (`file:` dependencies), so build each once: `npm install && npm run build`.
 
