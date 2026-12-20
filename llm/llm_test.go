@@ -231,3 +231,33 @@ func TestLiveOllama(t *testing.T) {
 		t.Errorf("expected a streamed reply with usage, got %+v", res)
 	}
 }
+
+// TestLiveAnthropic runs against the Anthropic API when LLM_LIVE_ANTHROPIC names a model. With
+// no API key in the config, the SDK finds its own credentials: ANTHROPIC_API_KEY, or an
+// `ant auth login` sign-in.
+func TestLiveAnthropic(t *testing.T) {
+	model := os.Getenv("LLM_LIVE_ANTHROPIC")
+	if model == "" {
+		t.Skip("set LLM_LIVE_ANTHROPIC=<model> to run against the Anthropic API")
+	}
+	ctx, cancel := context.WithTimeout(context.Background(), 2*time.Minute)
+	defer cancel()
+	p, err := New(ctx, Config{Kind: Anthropic})
+	if err != nil {
+		t.Fatal(err)
+	}
+	ms, err := p.Models(ctx)
+	if err != nil || len(ms) == 0 {
+		t.Fatalf("models: %v %v", ms, err)
+	}
+	n := 0
+	res, err := p.Stream(ctx, Request{Model: model, System: "Answer in one short sentence.", MaxTokens: 200,
+		Messages: []Message{{User, "What colour is a clear daytime sky?"}}}, func(string) { n++ })
+	if err != nil {
+		t.Fatal(err)
+	}
+	t.Logf("%d models; %d pieces; %q; stop=%s in=%d out=%d", len(ms), n, res.Text, res.StopReason, res.InputTokens, res.OutputTokens)
+	if res.Text == "" || res.OutputTokens == 0 {
+		t.Errorf("expected a reply with usage, got %+v", res)
+	}
+}
